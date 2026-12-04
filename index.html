@@ -1,118 +1,139 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taeyeon Kim</title>
     <style>
-        /* 기본 배경과 폰트 설정 */
+        /* Colour palette (brown tones): change these to adjust the whole page */
+        :root {
+            --bg:          #f5efe6;   /* page background (warm cream) */
+            --card:        #fffdf9;   /* white-ish boxes */
+            --text:        #3e2f24;   /* main text (dark brown) */
+            --muted:       #7a6655;   /* secondary text */
+            --heading:     #5a3e2b;   /* names and titles */
+            --accent:      #8b5e3c;   /* section headings, lines */
+            --hover:       #a0522d;   /* link hover (sienna) */
+            --line:        #e6dccf;   /* borders and dividers */
+            --folder:      #efe5d8;   /* folder items */
+            --folder-sub:  #fbf6ef;   /* subfolder items */
+        }
+
         body {
-            font-family: 'Malgun Gothic', Arial, sans-serif;
-            background-color: #f4f7f6;
-            color: #333;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
             margin: 0;
             padding: 0;
         }
 
-        /* 화면을 좌우로 나누는 핵심 레이아웃 설정 (Flexbox) */
+        /* Two-column layout */
         .layout-container {
             display: flex;
             max-width: 1100px;
             margin: 3rem auto;
             padding: 0 1.5rem;
-            gap: 2rem; /* 왼쪽과 오른쪽 사이의 간격 */
+            gap: 2rem;
         }
 
-        /* 왼쪽 프로필 사이드바 디자인 */
+        /* Left: profile */
         .sidebar {
             width: 300px;
-            background-color: #ffffff;
+            background-color: var(--card);
             padding: 2rem;
             border-radius: 10px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            box-shadow: 0 4px 10px rgba(90, 62, 43, 0.08);
             text-align: center;
-            height: fit-content; /* 내용물만큼만 높이 차지 */
+            height: fit-content;
         }
 
         .profile-img {
             width: 180px;
             height: 180px;
-            background-color: #e0e0e0; /* 사진이 없을 때 회색 배경 */
-            border-radius: 50%; /* 동그랗게 만들기 */
+            background-color: var(--line);
+            border-radius: 50%;
             object-fit: cover;
+            object-position: center 30%;   /* keeps the face inside the circle */
+            border: 3px solid var(--line);
             margin: 0 auto 1.5rem auto;
             display: block;
         }
 
-        .sidebar h2 {
-            margin: 0 0 0.5rem 0;
-            color: #2c3e50;
-        }
+        .sidebar h2 { margin: 0 0 0.5rem 0; color: var(--heading); }
+        .sidebar p  { font-size: 0.95em; color: var(--muted); margin-bottom: 1.5rem; }
+        .sidebar hr { border: 0; border-top: 1px solid var(--line); margin: 1.5rem 0; }
 
-        .sidebar p {
-            font-size: 0.95em;
-            color: #666;
-            margin-bottom: 1.5rem;
-        }
+        /* Right: main content */
+        .main-content { flex: 1; }
 
-        /* 오른쪽 메인 콘텐츠 영역 디자인 */
-        .main-content {
-            flex: 1; /* 남은 공간을 모두 차지함 */
-        }
-
-        /* 오른쪽 영역 안의 각각의 하얀색 박스들 */
         .content-box {
-            background-color: #ffffff;
+            background-color: var(--card);
             padding: 2.5rem;
             border-radius: 10px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            box-shadow: 0 4px 10px rgba(90, 62, 43, 0.08);
             margin-bottom: 2rem;
         }
 
         .content-box h3 {
-            color: #2980b9;
+            color: var(--accent);
             margin-top: 0;
-            border-bottom: 2px solid #ecf0f1;
+            border-bottom: 2px solid var(--line);
             padding-bottom: 0.5rem;
         }
 
-        /* 리스트(관심분야 등) 꾸미기 */
-        .info-list {
-            line-height: 1.8;
-            padding-left: 1.2rem;
-        }
-
-        .info-list li {
-            margin-bottom: 0.5rem;
-        }
-
-        /* 폴더 목록 디자인 (이전과 동일) */
+        /* Folder list */
         .folder-list {
             list-style-type: none;
             padding: 0;
             margin-top: 1.5rem;
         }
-        .folder-list li {
-            background-color: #ecf0f1;
+        .folder-list > li {
+            background-color: var(--folder);
+            border-left: 4px solid var(--accent);
             margin: 0.8rem 0;
             padding: 1rem;
             border-radius: 5px;
             font-weight: bold;
         }
-        .folder-list li::before {
-            content: "📁 "; 
-        }
-        .folder-list li a {
+        .folder-list a {
             text-decoration: none;
-            color: #2c3e50;
+            color: var(--heading);
         }
-        .folder-list li a:hover {
-            color: #3498db;
+        .folder-list a:hover { color: var(--hover); text-decoration: underline; }
+
+        /* One-line description under each folder */
+        .folder-desc {
+            display: block;
+            margin-top: 0.3rem;
+            font-weight: normal;
+            font-size: 0.88em;
+            color: var(--muted);
         }
 
-        /* --- 여기서부터 이번에 새로 추가된 디자인 코드입니다 --- */
+        /* Folder with subfolders (Model) */
+        .folder-list summary {
+            cursor: pointer;
+            color: var(--heading);
+        }
+        .folder-list summary:hover { color: var(--hover); }
+
+        .sub-folder-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0.8rem 0 0 1.2rem;
+        }
+        .sub-folder-list li {
+            background-color: var(--folder-sub);
+            margin: 0.5rem 0;
+            padding: 0.7rem 0.9rem;
+            border-radius: 5px;
+            border: 1px solid var(--line);
+        }
+
+        /* Paper folder (open/close) */
         .project-folder {
-            background-color: #f8f9fa;
-            border: 1px solid #e0e0e0;
+            background-color: var(--folder-sub);
+            border: 1px solid var(--line);
             border-radius: 8px;
             margin-top: 1rem;
             padding: 0.5rem 1rem;
@@ -121,76 +142,99 @@
         .folder-title {
             font-size: 1.1em;
             font-weight: bold;
-            color: #2c3e50;
-            cursor: pointer; /* 마우스를 올리면 손가락 모양으로 바뀜 */
+            color: var(--heading);
+            cursor: pointer;
             padding: 0.8rem 0;
             line-height: 1.4;
         }
-        
-        .folder-title:hover {
-            color: #3498db;
-        }
+        .folder-title:hover { color: var(--hover); }
 
         .folder-content {
             padding: 1rem 0;
-            border-top: 1px dashed #cccccc;
+            border-top: 1px dashed var(--line);
         }
-        /* ---------------------------------------------------- */
+
+        /* Narrow screens (phones): stack the columns */
+        @media (max-width: 760px) {
+            .layout-container { flex-direction: column; }
+            .sidebar { width: auto; }
+        }
     </style>
 </head>
 <body>
 
     <div class="layout-container">
-        
-        <!-- 왼쪽: 사이드바 영역 -->
+
+        <!-- Left: profile -->
         <aside class="sidebar">
-            <img src="profile.jpg" alt="프로필 사진" class="profile-img">
+            <img src="profile.jpg" alt="Profile photo of Taeyeon Kim" class="profile-img">
             <h2>Taeyeon Kim</h2>
-            <p>Master's student<br>Pukyong National University</p>
-            <hr style="border: 0; border-top: 1px solid #eee; margin: 1.5rem 0;">
+            <p>Research Assistant<br>Pukyong National University</p>
+            <hr>
             <p style="text-align: left; font-size: 0.9em;">
                 <strong>Email:</strong> qkaydi87@naver.com<br><br>
                 <strong>Location:</strong> Busan, Republic of Korea
             </p>
         </aside>
 
-        <!-- 오른쪽: 메인 콘텐츠 영역 -->
+        <!-- Right: main content -->
         <main class="main-content">
-            
-            <!-- 첫 번째 박스: 인사말 및 소개 (연구원님 원본 그대로 유지) -->
+
+            <!-- About -->
             <div class="content-box">
-                <h3>👋 About Me</h3>
-                <p><strong>안녕하세요! 저는 부경대학교 해양생물학과 자원학실험실에서 석사과정을 진행하고 있습니다.</strong><br>
-                <em>I am a Master's student in the Resource Biology Lab, Department of Marine Biology at Pukyong National University.</em></p>
+                <h3>About Me</h3>
+                <p>I am a research assistant in the Resource Biology Lab, Department of Marine Biology, Pukyong National University, where I completed my Master's degree.</p>
             </div>
 
-            <!-- 두 번째 박스: Research 및 논문 -->
+            <!-- Research -->
             <div class="content-box">
-                <h3>🔬 Research & Projects</h3>
-                
-                <!-- 열고 닫을 수 있는 폴더 기능 시작 -->
+                <h3>Research &amp; Projects</h3>
+
                 <details class="project-folder">
-                    
-                    <!-- 클릭하는 제목 부분 -->
+
+                    <!-- Paper title (same as the manuscript) -->
                     <summary class="folder-title">
-                        📘 Incorporation of spatio-temporal variability in Korean chub mackerel (Scomber japonicus) population to the stock assessment
+                        Incorporation of spatio-temporal variability in Korean chub mackerel (<em>Scomber japonicus</em>) population into its stock assessment
                     </summary>
-                    
-                    <!-- 열렸을 때 보이는 내용물 부분 -->
+
                     <div class="folder-content">
-                        <p style="margin-top:0;">본 논문과 관련된 분석 데이터 및 소스 코드를 아래에서 확인할 수 있습니다.</p>
-                        
-                    <!-- 논문 관련 폴더 목록 (수정된 부분) -->
-                    <ul class="folder-list">
-                    <!-- href 안의 주소를 실제 깃허브 저장소 폴더 경로로 변경합니다. -->
-                    <li><a href="https://github.com/Taeyeon-Kim-hub/Taeyeon-Kim-hub.github.io/tree/main/Data" target="_blank">Data</a></li>
-                    <li><a href="https://github.com/Taeyeon-Kim-hub/Taeyeon-Kim-hub.github.io/tree/main/GMM_code" target="_blank">GMM code</a></li>
-                    <li><a href="https://github.com/Taeyeon-Kim-hub/Taeyeon-Kim-hub.github.io/tree/main/Model" target="_blank">State-space age structure model</a></li>
-                    <li><a href="https://github.com/Taeyeon-Kim-hub/Taeyeon-Kim-hub.github.io/tree/main/FIAL_key" target="_blank">FIAL key</a></li>
-                    </ul>
+                        <p style="margin-top:0;">The source code used in this study is available below. The data were provided by the National Federation of Fisheries Cooperatives, the National Institute of Fisheries Science, and the Korea Fisheries Resources Agency, and are not included here; requests for access should be directed to these institutions.</p>
+
+                        <!-- Each href must match the folder name in the GitHub repository exactly -->
+                        <ul class="folder-list">
+
+                            <li>
+                                <a href="https://github.com/Taeyeon-Kim-hub/Taeyeon-Kim-hub.github.io/tree/main/GMM_code" target="_blank">GMM code</a>
+                                <span class="folder-desc">Delineation of areas by Gaussian mixture model clustering of CPUE</span>
+                            </li>
+
+                            <li>
+                                <a href="https://github.com/Taeyeon-Kim-hub/Taeyeon-Kim-hub.github.io/tree/main/FIAL_key" target="_blank">FIAL key</a>
+                                <span class="folder-desc">Construction of annual age compositions with the forward-inverse age-length key</span>
+                            </li>
+
+                            <li>
+                                <details>
+                                    <summary>State-space age-structured model</summary>
+                                    <span class="folder-desc">Single-unit and area-specific assessment models (TMB)</span>
+
+                                    <ul class="sub-folder-list">
+                                        <li>
+                                            <a href="https://github.com/Taeyeon-Kim-hub/Taeyeon-Kim-hub.github.io/tree/main/Model" target="_blank">Model (cpp and run scripts)</a>
+                                        </li>
+                                        <li>
+                                            <a href="https://github.com/Taeyeon-Kim-hub/Taeyeon-Kim-hub.github.io/tree/main/Model/Goodness_of_fit" target="_blank">Goodness of fit</a>
+                                        </li>
+                                        <li>
+                                            <a href="https://github.com/Taeyeon-Kim-hub/Taeyeon-Kim-hub.github.io/tree/main/Model/Retrospective_analysis" target="_blank">Retrospective analysis</a>
+                                        </li>
+                                    </ul>
+                                </details>
+                            </li>
+
+                        </ul>
                     </div>
                 </details>
-                <!-- 폴더 기능 끝 -->
 
             </div>
 
